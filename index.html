@@ -201,6 +201,7 @@ footer .mark{width:30px;height:30px}
 .navbtns{display:flex;gap:8px}
 .nb{width:46px;height:46px;border-radius:50%;border:1.5px solid #ffffff55;background:#ffffff14;color:#fff;font-size:20px}
 .nb:hover{background:#ffffff2e}
+.navbtns{align-items:center;flex-wrap:wrap}.yt{min-height:46px;padding:0 18px;font-size:15px}
 .show{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 2px 8px;scrollbar-width:thin}
 .sc{flex:none;width:min(300px,78vw);scroll-snap-align:start;border-radius:26px;overflow:hidden;background:#ffffff0f;border:1px solid #ffffff22;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s}
 .sc:hover{transform:translateY(-6px)}
@@ -260,7 +261,7 @@ footer .mark{width:30px;height:30px}
 
 <section class="band dark" id="new"><div class="wrap">
   <div class="sechead"><div><h2>New arrivals</h2><p>Fresh picks for this season. Tap any piece to see it closer and order.</p></div>
-  <div class="navbtns"><button class="nb" id="prevNew" aria-label="Previous products">‹</button><button class="nb" id="nextNew" aria-label="Next products">›</button></div></div>
+  <div class="navbtns"><a class="btn o yt" id="ytBtn" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0033" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.3 15.6 12 9.8 8.7z"/></svg>Watch our designs</a><button class="nb" id="prevNew" aria-label="Previous products">‹</button><button class="nb" id="nextNew" aria-label="Next products">›</button></div></div>
   <div class="show" id="showcase" tabindex="0" aria-label="New arrivals"></div>
 </div></section>
 <section class="band" id="cats" style="padding-bottom:0"><div class="wrap">
@@ -368,7 +369,8 @@ const SHOP={
   bkash:"01534000897", nagad:"01534000897", rocket:"01534000897",   // mobile banking numbers; leave "" to share on WhatsApp
   bank:{name:"The City Bank Limited", branch:"Uttara Branch", account:"2803311366001", holder:""},   // holder = account name (optional)
   delivery:{"Inside Dhaka":70,"Outside Dhaka":130},
-  facebook:"", instagram:""        // full page links
+  facebook:"", instagram:"",       // full page links
+  youtube:"https://www.youtube.com/@MiraLookSDesign"
 };
 /* Products: id, name, cat, price, old (optional), tag (optional), art (drawing), colors [[name,hex]], sizes [], img (optional photo path, e.g. "images/denim-sandal.jpg") */
 const PRODUCTS=[
@@ -547,7 +549,8 @@ $("#howNum").textContent=SHOP.bkash||"our number";
 $("#delRows").innerHTML=areaNames.map(a=>`<li><span>${esc(a)}</span><span>${tk(SHOP.delivery[a])}</span></li>`).join("")+`<li><span>Delivery time</span><span>1–3 days Dhaka, 2–5 days outside</span></li>`;
 const hi=waLink("Hello MiraLookS! I'd like to know more about your products.");
 $("#fab").href=hi;$("#heroWa").href=hi;$("#fab").target=$("#heroWa").target="_blank";
-$("#footLinks").innerHTML=[SHOP.whatsapp&&`<span>WhatsApp: +${esc(SHOP.whatsapp.replace(/\D/g,""))}</span>`,SHOP.bkash&&`<span>bKash · Nagad · Rocket: ${esc(SHOP.bkash)}</span>`,SHOP.facebook&&`<a href="${esc(SHOP.facebook)}" target="_blank" rel="noopener">Facebook</a>`,SHOP.instagram&&`<a href="${esc(SHOP.instagram)}" target="_blank" rel="noopener">Instagram</a>`].filter(Boolean).join(" · ")||`<a href="${hi}" target="_blank" rel="noopener">Message us on WhatsApp</a>`;
+$("#footLinks").innerHTML=[SHOP.whatsapp&&`<span>WhatsApp: +${esc(SHOP.whatsapp.replace(/\D/g,""))}</span>`,SHOP.bkash&&`<span>bKash · Nagad · Rocket: ${esc(SHOP.bkash)}</span>`,SHOP.facebook&&`<a href="${esc(SHOP.facebook)}" target="_blank" rel="noopener">Facebook</a>`,SHOP.instagram&&`<a href="${esc(SHOP.instagram)}" target="_blank" rel="noopener">Instagram</a>`,SHOP.youtube&&`<a href="${esc(SHOP.youtube)}" target="_blank" rel="noopener">YouTube</a>`].filter(Boolean).join(" · ")||`<a href="${hi}" target="_blank" rel="noopener">Message us on WhatsApp</a>`;
+if(SHOP.youtube)$("#ytBtn").href=SHOP.youtube;else $("#ytBtn").remove();
 drawBag();
 }
 </script>
