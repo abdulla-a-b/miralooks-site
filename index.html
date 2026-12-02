@@ -131,9 +131,66 @@ input,select,textarea{padding:11px 14px;border-radius:12px;border:1.5px solid va
 .err{color:#d23c3c;font-size:14px;min-height:20px;margin:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;z-index:40;transition:transform .3s;font-weight:500}
 .toast.on{transform:translate(-50%,0)}
+.ann{background:var(--berryD);color:#fbe3ec;text-align:center;font-size:14px;padding:8px 16px;font-weight:500}
+.ann span{opacity:.6;margin:0 8px}
+.trust{padding:0 max(5vw,16px) 8px}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1240px;margin:0 auto}
+.ti{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.ti svg{flex:none;width:42px;height:42px;padding:10px;border-radius:12px;background:var(--blush);color:var(--berry)}
+.ti b{display:block;font-size:15px;line-height:1.3}.ti small{color:var(--mute);font-size:13px}
+@media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.ti{padding:12px}.ti svg{width:36px;height:36px;padding:8px}}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:760px){.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.cat-t{position:relative;border:0;border-radius:24px;overflow:hidden;aspect-ratio:1/1.05;cursor:pointer;text-align:left;padding:0;color:#fff;background:none}
+.cat-t svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .4s}
+.cat-t:hover svg{transform:scale(1.05)}
+.cat-t span{position:absolute;left:16px;bottom:14px;right:16px;font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.1}
+.cat-t small{display:block;font-family:Jost,sans-serif;font-size:13px;font-weight:500;opacity:.92;margin-top:4px}
+.tools{display:flex;gap:10px;align-items:center}.tools .search{width:250px}
+@media(max-width:640px){.tools{width:100%}.tools .search{flex:1;width:auto}}
+body.hasbag .toast.on{bottom:84px}
+.sort{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px -16px color-mix(in srgb,var(--berry) 50%,transparent)}
+.pic{cursor:zoom-in}
+.qvl{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#fffe;color:#2a1020;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;opacity:0;transition:opacity .2s;white-space:nowrap}
+.card:hover .qvl,.pic:focus-visible .qvl{opacity:1}
+@media(hover:none){.qvl{opacity:1}}
+.lead{color:var(--mute);margin:8px 0 0}
+.paygrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:22px}.paygrid .pc{grid-column:span 2}.paygrid .pc:nth-child(n+4){grid-column:span 3}
+@media(max-width:900px){.paygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.paygrid .pc,.paygrid .pc:nth-child(n+4){grid-column:span 1}.paygrid .pc:last-child{grid-column:1/-1}}
+@media(max-width:560px){.paygrid{grid-template-columns:1fr}}
+.pc{position:relative;overflow:hidden;border-radius:22px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:8px;min-height:180px}
+.pc::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:#ffffff1a}
+.pc h3{font-size:22px}.pc small{opacity:.92;font-size:14px}
+.pc .num{font-size:21px;font-weight:600;letter-spacing:.03em;white-space:nowrap;margin-top:auto}
+.pc .acc{font-size:14px;line-height:1.45;margin-top:auto}
+.copy{position:relative;z-index:1;align-self:flex-start;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #fffa;background:#ffffff26;color:#fff;font-weight:600}
+.copy:hover{background:#ffffff45}
+.howpay{margin:0;padding-left:20px}.howpay li{padding:5px 0}
+.payinfo{background:var(--blush);border-radius:14px;padding:12px 14px;font-size:14px;display:grid;gap:8px}
+.payinfo:empty{display:none}
+.payinfo .r{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.payinfo b{font-size:16px;white-space:nowrap}
+.payinfo button{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--berry);background:transparent;color:var(--berry);font-weight:600}
+.qv{position:fixed;inset:0;z-index:35;background:#000a;display:grid;place-items:center;padding:16px}
+.qv[hidden]{display:none}
+.qvbox{position:relative;background:var(--bg);border-radius:26px;width:min(880px,100%);max-height:92vh;overflow:auto}
+.qvx{position:absolute;top:12px;right:12px;z-index:3}
+#qvBody .card{flex-direction:row;border:0;transform:none;box-shadow:none;background:transparent}
+#qvBody .pic{flex:1 1 48%;margin:16px;aspect-ratio:auto;min-height:400px;cursor:default;border-radius:999px 999px 22px 22px}
+#qvBody .body{flex:1 1 52%;padding:60px 24px 24px}
+#qvBody h3{font-size:30px}#qvBody .price b{font-size:26px}
+#qvBody .qvl{display:none}#qvBody .tag{left:28px;right:auto;top:28px}
+@media(max-width:700px){#qvBody .card{flex-direction:column}#qvBody .pic{min-height:260px;margin:12px 12px 0}#qvBody .body{padding:14px 20px 24px}#qvBody h3{font-size:24px}}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:16;display:none;justify-content:space-between;align-items:center;min-height:56px;padding:0 20px;border:0;border-radius:18px;background:var(--berry);color:#fff;font-weight:500;box-shadow:0 10px 30px #0005}
+.mbar b{background:#fff;color:var(--berryD);padding:6px 14px;border-radius:999px;font-size:14px}
+@media(max-width:760px){body.hasbag .mbar{display:flex}body.hasbag .fab{bottom:82px}}
 </style>
 </head>
 <body>
+<div class="ann">Cash on delivery all over Bangladesh<span>·</span>bKash · Nagad · Rocket · Bank transfer</div>
 <header><div class="bar">
   <a class="logo" href="#top">Mira<span>LookS</span></a>
   <nav aria-label="Main"><a href="#shop">Shop</a><a href="#how">How to order</a><a href="#pay">Payment &amp; delivery</a><a href="#faq">FAQ</a></nav>
@@ -146,16 +203,29 @@ input,select,textarea{padding:11px 14px;border-radius:12px;border:1.5px solid va
     <h1>Beauty, fashion &amp; footwear, <em>chosen for you</em></h1>
     <p class="bn">আপনার পছন্দের স্টাইল, এখন WhatsApp-এ অর্ডার করুন</p>
     <p>Browse the collection, add what you love to your bag and send the order to us on WhatsApp. We confirm by message and deliver to your door anywhere in Bangladesh.</p>
-    <ul class="badges"><li>Cash on delivery</li><li>bKash · Nagad · Rocket</li><li>All over Bangladesh</li></ul>
+    <ul class="badges"><li>Cash on delivery</li><li>bKash · Nagad · Rocket · Bank</li><li>All over Bangladesh</li></ul>
     <div class="cta"><a class="btn p" href="#shop">Shop the collection</a><a class="btn o" id="heroWa" href="#">Chat on WhatsApp</a></div>
   </div>
   <div class="window" id="window" aria-hidden="true"></div>
 </div></section>
 
+<section class="trust" aria-label="Why shop with us"><div class="tgrid">
+  <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><div><b>Cash on delivery</b><small>Pay at your door</small></div></div>
+  <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>Mobile banking</b><small>bKash · Nagad · Rocket</small></div></div>
+  <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg><div><b>Bank transfer</b><small>The City Bank Limited</small></div></div>
+  <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><div><b>Delivery everywhere</b><small>All over Bangladesh</small></div></div>
+</div></section>
+
+<section class="band" id="cats" style="padding-bottom:0"><div class="wrap">
+  <h2>Shop by category</h2>
+  <div class="cats" id="catTiles"></div>
+</div></section>
+
 <section class="band" id="shop" style="padding-top:8px"><div class="wrap">
   <div class="shophead">
     <h2>The collection</h2>
-    <input class="search" id="q" type="search" placeholder="Search products" aria-label="Search products">
+    <div class="tools"><input class="search" id="q" type="search" placeholder="Search products" aria-label="Search products">
+    <select class="sort" id="sort" aria-label="Sort products"><option value="feat">Featured</option><option value="new">New first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
   </div>
   <div class="filters" id="filters" role="group" aria-label="Categories"></div>
   <div class="grid" id="grid" style="margin-top:20px"></div>
@@ -167,14 +237,16 @@ input,select,textarea{padding:11px 14px;border-radius:12px;border:1.5px solid va
   <div class="steps">
     <div class="step"><i>1</i><h3>Choose</h3><p>Pick your colour and size, then tap Add to bag. Add as many items as you like.</p></div>
     <div class="step"><i>2</i><h3>Send on WhatsApp</h3><p>Open your bag, fill in your name, phone and address, and tap Send order. Your full order goes to us in one message.</p></div>
-    <div class="step"><i>3</i><h3>Pay &amp; receive</h3><p>We confirm stock and total. Pay by bKash, Nagad or Rocket, or pay cash when the parcel arrives.</p></div>
+    <div class="step"><i>3</i><h3>Pay &amp; receive</h3><p>We confirm stock and total. Pay by bKash, Nagad, Rocket or bank transfer, or pay cash when the parcel arrives.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="pay"><div class="wrap">
   <h2>Payment &amp; delivery</h2>
-  <div class="pay">
-    <div class="box"><h3>Ways to pay</h3><ul class="rows" id="payRows"></ul></div>
+  <p class="lead">Choose the way that suits you. Tap Copy to copy a number.</p>
+  <div class="paygrid" id="payCards"></div>
+  <div class="pay" style="margin-top:20px">
+    <div class="box"><h3>Pay by mobile banking</h3><ol class="howpay"><li>Open bKash, Nagad or Rocket and choose Send Money.</li><li>Enter <b id="howNum"></b> and your order total.</li><li>Send us the Transaction ID with your order on WhatsApp.</li></ol></div>
     <div class="box"><h3>Delivery charge</h3><ul class="rows" id="delRows"></ul></div>
   </div>
 </div></section>
@@ -209,6 +281,8 @@ input,select,textarea{padding:11px 14px;border-radius:12px;border:1.5px solid va
           <div class="radios" id="areas"></div></div>
         <div><div style="font-weight:500;font-size:14px;margin-bottom:4px">Payment</div>
           <div class="radios" id="pays"></div></div>
+        <div class="payinfo" id="payInfo"></div>
+        <label id="txnWrap" hidden>Transaction ID (if you have paid already)<input id="fTxn" autocomplete="off" placeholder="e.g. 9KX7AB12CD"></label>
         <label>Note (optional)<input id="fNote" placeholder="Preferred delivery time, gift wrap…"></label>
         <div class="tot"><ul class="rows" id="totRows"></ul></div>
         <p class="err" id="err" role="alert"></p>
@@ -217,6 +291,8 @@ input,select,textarea{padding:11px 14px;border-radius:12px;border:1.5px solid va
     </div>
   </aside>
 </div>
+<div class="qv" id="qv" hidden><div class="qvbox" role="dialog" aria-modal="true" aria-label="Product details"><button class="x qvx" id="qvClose" aria-label="Close">×</button><div id="qvBody"></div></div></div>
+<button class="mbar" id="mbar"><span id="mbarTxt"></span><b>View bag</b></button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -224,7 +300,8 @@ input,select,textarea{padding:11px 14px;border-radius:12px;border:1.5px solid va
 /* ============ EDIT YOUR SHOP DETAILS HERE ============ */
 const SHOP={
   whatsapp:"8801580394344",          // WhatsApp number with country code, digits only, e.g. 8801XXXXXXXXX
-  bkash:"", nagad:"", rocket:"",   // personal/merchant numbers to show; leave "" to share on WhatsApp
+  bkash:"01534000897", nagad:"01534000897", rocket:"01534000897",   // mobile banking numbers; leave "" to share on WhatsApp
+  bank:{name:"The City Bank Limited", branch:"Uttara Branch", account:"2803311366001", holder:""},   // holder = account name (optional)
   delivery:{"Inside Dhaka":70,"Outside Dhaka":130},
   facebook:"", instagram:""        // full page links
 };
@@ -288,23 +365,31 @@ $("#window").innerHTML=`<svg viewBox="0 0 520 480"><defs><linearGradient id="gl"
 const cats=["All",...new Set(PRODUCTS.map(p=>p.cat))];
 let cat="All",q="";
 const pick={};PRODUCTS.forEach(p=>pick[p.id]={c:0,s:p.sizes.length?null:"-"});
+let sort="feat";
+const CATART={Footwear:["heel","#f3d9de","#8c1d4f"],Fashion:["dress","#d8ece9","#1f7a7a"],Beauty:["lipstick","#fbe3d6","#e2604f"],Accessories:["bag","#efe3d3","#a7835a"]};
+$("#catTiles").innerHTML=cats.slice(1).map((c,i)=>{const a=CATART[c]||["bag","#f3d9de","#8c1d4f"],n=PRODUCTS.filter(p=>p.cat===c).length;
+ return `<button class="cat-t" data-cat="${esc(c)}" aria-label="Shop ${esc(c)}"><svg viewBox="0 0 200 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a0a18" stop-opacity=".7"/></linearGradient></defs><rect width="200" height="210" fill="${a[1]}"/><circle cx="160" cy="36" r="62" fill="#fff" opacity=".45"/><g transform="translate(28 4) scale(.72)">${ART[a[0]](a[2])}</g><rect width="200" height="210" fill="url(#cg${i})"/></svg><span>${esc(c)}<small>${n} item${n>1?"s":""} · Shop now</small></span></button>`}).join("");
+$("#catTiles").addEventListener("click",e=>{const b=e.target.closest(".cat-t");if(!b)return;setCat(b.dataset.cat);$("#shop").scrollIntoView()});
+function setCat(c){cat=c;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cat===c));render()}
 $("#filters").innerHTML=cats.map(c=>`<button class="chip" data-cat="${esc(c)}" aria-pressed="${c==="All"}">${esc(c)}</button>`).join("");
 
-function card(p){const k=pick[p.id],col=p.colors[k.c];
+function card(p,full){const k=pick[p.id],col=p.colors[k.c];
  return `<article class="card" data-id="${p.id}">
- <div class="pic" style="background:${tint(col[1])}">${visual(p,col[1])}</div>${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}
+ <div class="pic" style="background:${tint(col[1])}" ${full?"":`role="button" tabindex="0" data-qv aria-label="Quick view: ${esc(p.name)}"`}>${visual(p,col[1])}<span class="qvl">Quick view</span></div>${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}
  <div class="body"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.name)}</h3>
  <div class="price"><b>${tk(p.price)}</b>${p.old?`<s>${tk(p.old)}</s>`:""}</div>
+ ${full?`<p class="lead" style="margin:0">Cash on delivery all over Bangladesh, or pay by bKash, Nagad, Rocket or bank. Want a real photo or video? <a href="${waLink("Hi MiraLookS, can I see real photos of "+p.name+"?")}" target="_blank" rel="noopener">Ask on WhatsApp</a>.</p>`:""}
  <div class="opts" aria-label="Colour">${p.colors.map((c,i)=>`<button class="sw" data-c="${i}" style="background:${c[1]}" aria-label="${esc(c[0])}" title="${esc(c[0])}" aria-pressed="${i===k.c}"></button>`).join("")}<small style="color:var(--mute)">${esc(col[0])}</small></div>
  ${p.sizes.length?`<div class="opts" aria-label="Size">${p.sizes.map(s=>`<button class="sz" data-s="${esc(s)}" aria-pressed="${String(s)===String(k.s)}">${esc(s)}</button>`).join("")}</div>`:""}
  <div class="acts"><button class="btn o" data-add>Add to bag</button><button class="btn p" data-buy>Order now</button></div></div></article>`}
 function render(){const t=q.toLowerCase();
  const list=PRODUCTS.filter(p=>(cat==="All"||p.cat===cat)&&(!t||(p.name+" "+p.cat).toLowerCase().includes(t)));
- $("#grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">No products match “${esc(q)}”.</p>`}
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);else if(sort==="high")list.sort((a,b)=>b.price-a.price);else if(sort==="new")list.sort((a,b)=>(b.tag==="New")-(a.tag==="New"));
+ $("#grid").innerHTML=list.length?list.map(p=>card(p)).join(""):`<p class="empty">No products match “${esc(q)}”.</p>`}
 render();
 
-$("#filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.cat;
- document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("#filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;setCat(b.dataset.cat)});
+$("#sort").addEventListener("change",e=>{sort=e.target.value;render()});
 $("#q").addEventListener("input",e=>{q=e.target.value.trim();render()});
 
 /* bag */
@@ -315,20 +400,28 @@ function add(p){const k=pick[p.id];
  if(k.s===null){toast("Please choose a size first");return false}
  const key=p.id+"|"+k.c+"|"+k.s,f=bag.find(i=>i.key===key);
  if(f)f.n++;else bag.push({key,id:p.id,c:k.c,s:k.s,n:1});save();drawBag();return true}
-$("#grid").addEventListener("click",e=>{const el=e.target.closest(".card");if(!el)return;const p=P(el.dataset.id),k=pick[p.id];
+function onCard(e){const el=e.target.closest(".card");if(!el)return;const p=P(el.dataset.id),k=pick[p.id],full=!!el.closest("#qvBody");
  const sw=e.target.closest(".sw"),sz=e.target.closest(".sz");
- if(sw){k.c=+sw.dataset.c;el.outerHTML=card(p);return}
- if(sz){k.s=sz.dataset.s;el.outerHTML=card(p);return}
+ if(sw){k.c=+sw.dataset.c;el.outerHTML=card(p,full);return}
+ if(sz){k.s=sz.dataset.s;el.outerHTML=card(p,full);return}
+ if(e.target.closest("[data-qv]")){openQV(p);return}
  if(e.target.closest("[data-add]")&&add(p))toast(p.name+" added to bag");
- if(e.target.closest("[data-buy]")&&add(p))openBag()});
+ if(e.target.closest("[data-buy]")&&add(p)){if(full)closeQV(true);openBag()}}
+$("#grid").addEventListener("click",onCard);$("#qvBody").addEventListener("click",onCard);
+$("#grid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-qv]")){e.preventDefault();openQV(P(e.target.closest(".card").dataset.id))}});
+const qv=$("#qv");let qvFrom=null;
+function openQV(p){qvFrom=document.activeElement;$("#qvBody").innerHTML=card(p,true);qv.hidden=false;$("#qvClose").focus()}
+function closeQV(silent){if(qv.hidden)return;qv.hidden=true;render();if(!silent&&qvFrom&&document.body.contains(qvFrom))qvFrom.focus()}
+$("#qvClose").addEventListener("click",()=>closeQV());qv.addEventListener("click",e=>{if(e.target===qv)closeQV()});
 
 const areaNames=Object.keys(SHOP.delivery);
 $("#areas").innerHTML=areaNames.map((a,i)=>`<label><input type="radio" name="area" value="${esc(a)}" ${i?"":"checked"}>${esc(a)}</label>`).join("");
-$("#pays").innerHTML=["Cash on delivery","bKash","Nagad","Rocket"].map((a,i)=>`<label><input type="radio" name="pay" value="${a}" ${i?"":"checked"}>${a}</label>`).join("");
+$("#pays").innerHTML=["Cash on delivery","bKash","Nagad","Rocket","Bank transfer"].map((a,i)=>`<label><input type="radio" name="pay" value="${a}" ${i?"":"checked"}>${a}</label>`).join("");
 const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value;
 const sub=()=>bag.reduce((s,i)=>s+P(i.id).price*i.n,0);
 
 function drawBag(){const n=bag.reduce((s,i)=>s+i.n,0);$("#bagCount").textContent=n;
+ document.body.classList.toggle("hasbag",n>0);$("#mbarTxt").textContent=`${n} item${n>1?"s":""} · ${tk(sub())}`;
  $("#items").innerHTML=bag.length?bag.map((i,x)=>{const p=P(i.id),c=p.colors[i.c];
   return `<div class="item"><div class="thumb" style="background:${tint(c[1])}">${visual(p,c[1])}</div>
   <div><h4>${esc(p.name)}</h4><small>${esc(c[0])}${i.s!=="-"?" · Size "+esc(i.s):""} · ${tk(p.price)}</small><br><button class="rm" data-rm="${x}">Remove</button></div>
@@ -339,8 +432,15 @@ function msg(){const a=val("area"),d=SHOP.delivery[a]||0,s=sub();
  const lines=bag.map((i,x)=>{const p=P(i.id);return `${x+1}) ${p.name} — ${p.colors[i.c][0]}${i.s!=="-"?", Size "+i.s:""} × ${i.n} = ${tk(p.price*i.n)}`});
  return ["Hello MiraLookS! I want to order:","",...lines,"",`Subtotal: ${tk(s)}`,`Delivery (${a}): ${tk(d)}`,`Total: ${tk(s+d)}`,"",
   `Name: ${$("#fName").value.trim()}`,`Phone: ${$("#fPhone").value.trim()}`,`Address: ${$("#fAddr").value.trim()}`,`Payment: ${val("pay")}`,
+  ...(val("pay")!=="Cash on delivery"&&$("#fTxn").value.trim()?[`Transaction ID: ${$("#fTxn").value.trim()}`]:[]),
   ...($("#fNote").value.trim()?[`Note: ${$("#fNote").value.trim()}`]:[])].join("\n")}
+const MOB={bKash:"bkash",Nagad:"nagad",Rocket:"rocket"};
+function payInfo(total){const m=val("pay"),B=SHOP.bank;
+ if(m==="Cash on delivery")return `<div>Pay <b>${tk(total)}</b> to the delivery rider when your parcel arrives.</div>`;
+ if(MOB[m]){const nb=SHOP[MOB[m]];return nb?`<div>Send <b>${tk(total)}</b> by ${m} (Send Money) to:</div><div class="r"><b>${esc(nb)}</b><button type="button" data-copy="${esc(nb)}">Copy number</button></div><div>Then write the Transaction ID below, or send it on WhatsApp later.</div>`:`<div>We will send you our ${m} number on WhatsApp.</div>`}
+ return `<div>Transfer <b>${tk(total)}</b> to:</div><div>${esc(B.name)}, ${esc(B.branch)}${B.holder?`<br>Account name: ${esc(B.holder)}`:""}</div><div class="r"><b>A/C ${esc(B.account)}</b><button type="button" data-copy="${esc(B.account)}">Copy A/C</button></div><div>Write the transfer reference below, or send the receipt on WhatsApp.</div>`}
 function upd(){const a=val("area"),d=SHOP.delivery[a]||0,s=sub();
+ $("#payInfo").innerHTML=bag.length?payInfo(s+d):"";$("#txnWrap").hidden=val("pay")==="Cash on delivery";
  $("#totRows").innerHTML=`<li><span>Subtotal</span><span>${tk(s)}</span></li><li><span>Delivery · ${esc(a)}</span><span>${tk(d)}</span></li><li><span><b>Total</b></span><span>${tk(s+d)}</span></li>`;
  $("#send").href=waLink(msg())}
 $("#items").addEventListener("click",e=>{const r=e.target.closest("[data-rm]"),qb=e.target.closest("[data-q]");
@@ -356,17 +456,25 @@ const dw=$("#dw");
 function openBag(){drawBag();dw.classList.add("open");$("#close").focus()}
 function closeBag(){dw.classList.remove("open");$("#bagBtn").focus()}
 $("#bagBtn").addEventListener("click",openBag);$("#close").addEventListener("click",closeBag);$("#scrim").addEventListener("click",closeBag);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dw.classList.contains("open"))closeBag()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!qv.hidden)closeQV();else if(dw.classList.contains("open"))closeBag()});
+$("#mbar").addEventListener("click",openBag);
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(err){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e2){}a.remove()}toast("Copied "+t)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b){e.preventDefault();copyText(b.dataset.copy)}});
 
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2200)}
 
 /* pay, delivery, links */
-const num=v=>v?esc(v):"Shared on WhatsApp";
-$("#payRows").innerHTML=`<li><span>Cash on delivery</span><span>Pay the rider</span></li><li><span>bKash</span><span>${num(SHOP.bkash)}</span></li><li><span>Nagad</span><span>${num(SHOP.nagad)}</span></li><li><span>Rocket</span><span>${num(SHOP.rocket)}</span></li>`;
+const pcard=(bg,title,sub,body)=>`<div class="pc" style="background:${bg}"><h3>${title}</h3><small>${sub}</small>${body}</div>`;
+const mob=(k,t,bg)=>pcard(bg,t,"Mobile banking · Send Money",SHOP[k]?`<div class="num">${esc(SHOP[k])}</div><button class="copy" data-copy="${esc(SHOP[k])}">Copy number</button>`:`<div class="num" style="font-size:16px">Shared on WhatsApp</div>`);
+const Bk=SHOP.bank;
+$("#payCards").innerHTML=pcard("linear-gradient(140deg,#7d1747,#5c0f33)","Cash on delivery","Pay the rider when your parcel arrives",`<div class="num" style="font-size:16px;white-space:normal">Available all over Bangladesh</div>`)
+ +mob("bkash","bKash","linear-gradient(140deg,#e2136e,#b30f58)")+mob("nagad","Nagad","linear-gradient(140deg,#f6921e,#d9480f)")+mob("rocket","Rocket","linear-gradient(140deg,#8c3494,#5e2263)")
+ +pcard("linear-gradient(140deg,#1d3557,#0f2440)","Bank transfer",`${esc(Bk.name)}`,`<div class="acc">${esc(Bk.branch)}${Bk.holder?`<br>${esc(Bk.holder)}`:""}<br><b style="font-size:18px;letter-spacing:.03em">A/C ${esc(Bk.account)}</b></div><button class="copy" data-copy="${esc(Bk.account)}">Copy A/C number</button>`);
+$("#howNum").textContent=SHOP.bkash||"our number";
 $("#delRows").innerHTML=areaNames.map(a=>`<li><span>${esc(a)}</span><span>${tk(SHOP.delivery[a])}</span></li>`).join("")+`<li><span>Delivery time</span><span>1–3 days Dhaka, 2–5 days outside</span></li>`;
 const hi=waLink("Hello MiraLookS! I'd like to know more about your products.");
 $("#fab").href=hi;$("#heroWa").href=hi;$("#fab").target=$("#heroWa").target="_blank";
-$("#footLinks").innerHTML=[SHOP.whatsapp&&`<span>WhatsApp: +${esc(SHOP.whatsapp.replace(/\D/g,""))}</span>`,SHOP.facebook&&`<a href="${esc(SHOP.facebook)}" target="_blank" rel="noopener">Facebook</a>`,SHOP.instagram&&`<a href="${esc(SHOP.instagram)}" target="_blank" rel="noopener">Instagram</a>`].filter(Boolean).join(" · ")||`<a href="${hi}" target="_blank" rel="noopener">Message us on WhatsApp</a>`;
+$("#footLinks").innerHTML=[SHOP.whatsapp&&`<span>WhatsApp: +${esc(SHOP.whatsapp.replace(/\D/g,""))}</span>`,SHOP.bkash&&`<span>bKash · Nagad · Rocket: ${esc(SHOP.bkash)}</span>`,SHOP.facebook&&`<a href="${esc(SHOP.facebook)}" target="_blank" rel="noopener">Facebook</a>`,SHOP.instagram&&`<a href="${esc(SHOP.instagram)}" target="_blank" rel="noopener">Instagram</a>`].filter(Boolean).join(" · ")||`<a href="${hi}" target="_blank" rel="noopener">Message us on WhatsApp</a>`;
 drawBag();
 }
 </script>
